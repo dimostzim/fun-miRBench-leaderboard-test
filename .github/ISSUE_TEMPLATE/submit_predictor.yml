@@ -1,0 +1,73 @@
+name: Submit predictor to leaderboard
+description: Add your predictor's leaderboard.json output to the fun-miRBench leaderboard.
+title: "[Leaderboard] "
+labels: ["leaderboard-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a predictor evaluated locally with `funmirbench`.
+        An automated check validates your `leaderboard.json` and public GitHub repository, then publishes your method to the leaderboard (typically within 1 minute).
+
+  - type: input
+    id: tool_id
+    attributes:
+      label: Predictor ID (tool_id in leaderboard.json)
+      description: Lowercase identifier matching your predictor entry in leaderboard.json (2-49 characters, a-z, 0-9, -, _).
+      placeholder: my_predictor_v1
+    validations:
+      required: true
+
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name
+      description: Short official name shown on the leaderboard table and plots.
+      placeholder: MyPredictor v1
+    validations:
+      required: true
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Public GitHub repository URL
+      description: Public GitHub repository where others can inspect and reproduce your predictor.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: paper_url
+    attributes:
+      label: Paper or preprint URL (optional)
+      placeholder: https://doi.org/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description (1-2 sentences)
+      description: Brief summary of your method and training inputs.
+      placeholder: Sequence-based transformer predicting miRNA repression from 3'UTR and miRNA sequences.
+    validations:
+      required: false
+
+  - type: textarea
+    id: leaderboard_json
+    attributes:
+      label: leaderboard.json (attach file or paste raw GitHub URL / JSON)
+      description: Drag and drop the `leaderboard.json` produced by `funmirbench` here, paste a GitHub link to it in your repository, or paste the JSON inside a fenced code block.
+      placeholder: Attach leaderboard.json here or paste https://github.com/owner/repo/blob/main/leaderboard.json
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I ran fun-miRBench on the official published test set without modifying test labels or evaluation code.
+          required: true
+        - label: I understand that community leaderboard entries are marked as self-reported and linked to my public GitHub repository.
+          required: true
