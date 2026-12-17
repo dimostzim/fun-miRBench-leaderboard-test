@@ -11,7 +11,6 @@
   const state = {
     data: null,
     typeFilter: "all",
-    search: "",
     sortKey: "auroc_d05",
     sortDir: "desc",
     colors: {},
@@ -145,16 +144,11 @@
 
   function renderTable() {
     const predictors = state.data.predictors;
-    const q = state.search.trim().toLowerCase();
 
     const filtered = predictors.filter((p) => {
       const isBase = Boolean(p.submission?.official_baseline);
       if (state.typeFilter === "baseline" && !isBase) return false;
       if (state.typeFilter === "community" && isBase) return false;
-      if (q) {
-        const hay = `${p.name} ${p.predictor} ${p.submission?.description || ""} ${p.submission?.submitted_by || ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
       return true;
     });
 
@@ -533,11 +527,6 @@
         state.typeFilter = btn.dataset.type;
         renderTable();
       });
-    });
-
-    document.getElementById("search-input").addEventListener("input", (evt) => {
-      state.search = evt.target.value;
-      renderTable();
     });
 
     document.querySelectorAll("#leaderboard-table th.sortable").forEach((th) => {
