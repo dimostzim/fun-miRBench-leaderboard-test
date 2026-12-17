@@ -1,12 +1,12 @@
 name: Submit predictor to leaderboard
 description: Add your predictor's leaderboard.json output to the fun-miRBench leaderboard.
-title: "[Leaderboard] "
+title: "Leaderboard submission"
 labels: ["leaderboard-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Submit a predictor evaluated locally with `funmirbench`.
+        Submit a predictor evaluated locally with `funmirbench`. You can leave the issue title as-is — it will be renamed automatically after validation.
         An automated check validates your `leaderboard.json` and public GitHub repository, then publishes your method to the leaderboard (typically within 1 minute).
 
   - type: input

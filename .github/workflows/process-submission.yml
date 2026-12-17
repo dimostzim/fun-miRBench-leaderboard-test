@@ -95,8 +95,14 @@ jobs:
             STATUS=$?
             OUTPUT="$OUTPUT"$'\n'"$BUILD_OUT"
           fi
+          SUB_PATH=$(printf '%s\n' "$OUTPUT" | sed -n 's/^Accepted submission: //p' | tail -n 1)
+          TOOL_TITLE=""
+          if [ $STATUS -eq 0 ] && [ -n "$SUB_PATH" ] && [ -f "$SUB_PATH" ]; then
+            TOOL_TITLE=$(python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print(f"Leaderboard: {d[\"name\"]} ({d[\"predictor\"]})")' "$SUB_PATH")
+          fi
           {
             echo "ok=$([ $STATUS -eq 0 ] && echo true || echo false)"
+            echo "title=$TOOL_TITLE"
             echo "log<<EOF"
             echo "$OUTPUT"
             echo "EOF"
@@ -145,6 +151,7 @@ jobs:
         uses: actions/github-script@v7
         env:
           VALIDATION_LOG: ${{ steps.validate.outputs.log }}
+          ISSUE_TITLE: ${{ steps.validate.outputs.title }}
         with:
           script: |
             const pagesUrl = `https://${context.repo.owner.toLowerCase()}.github.io/${context.repo.repo}/`;
@@ -168,12 +175,16 @@ jobs:
               issue_number: context.issue.number,
               body: `### Accepted\n\nYour predictor has been validated and added to the leaderboard.\nThe GitHub Pages site (${pagesUrl}) will update within ~1 minute.\n\n\`\`\`text\n${process.env.VALIDATION_LOG}\n\`\`\``
             });
-            await github.rest.issues.update({
+            const update = {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
               state: "closed"
-            });
+            };
+            if (process.env.ISSUE_TITLE) {
+              update.title = process.env.ISSUE_TITLE;
+            }
+            await github.rest.issues.update(update);
 
   deploy:
     needs: process
