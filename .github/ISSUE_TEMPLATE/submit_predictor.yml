@@ -6,15 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Submit a predictor evaluated locally with `funmirbench`. Your predictor ID and display name are read automatically from `leaderboard.json` (as defined in `metadata/predictions_info.tsv`), and you can leave the issue title as-is.
-        An automated check validates your `leaderboard.json` and public GitHub repository, then publishes your method to the leaderboard (typically within 1 minute).
+        Submit a predictor evaluated locally with `funmirbench`. Your predictor ID and display name are read automatically from `leaderboard.json`, and you can leave the issue title as-is.
 
   - type: textarea
     id: leaderboard_json
     attributes:
-      label: leaderboard.json (attach file or paste raw GitHub URL / JSON)
-      description: Drag and drop the `leaderboard.json` produced by `funmirbench` here, paste a GitHub link to it in your repository, or paste the JSON inside a fenced code block.
-      placeholder: Attach leaderboard.json here or paste https://github.com/owner/repo/blob/main/leaderboard.json
+      label: leaderboard.json
+      description: Drag and drop your `leaderboard.json` file here (or click "Paste, drop, or click to add files" below).
     validations:
       required: true
 
@@ -22,25 +20,15 @@ body:
     id: repo_url
     attributes:
       label: Public GitHub repository URL
-      description: Public GitHub repository where others can inspect and reproduce your predictor.
       placeholder: https://github.com/owner/repo
     validations:
       required: true
-
-  - type: input
-    id: paper_url
-    attributes:
-      label: Paper or preprint URL (optional)
-      placeholder: https://doi.org/...
-    validations:
-      required: false
 
   - type: textarea
     id: description
     attributes:
       label: Short description (optional)
-      description: Brief 1-2 sentence summary of your method and training inputs.
-      placeholder: Sequence-based model predicting miRNA repression from 3'UTR and miRNA sequences.
+      description: Brief 1-2 sentence summary of your method.
     validations:
       required: false
 

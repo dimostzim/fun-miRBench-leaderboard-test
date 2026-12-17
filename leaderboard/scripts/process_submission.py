@@ -566,7 +566,10 @@ def main() -> None:
         repo_url = args.repo_url or fields.get("Public GitHub repository URL", "")
         paper_url = args.paper_url or fields.get("Paper or preprint URL (optional)", "")
         description = args.description or fields.get("Short description (optional)", "") or fields.get("Short description (1-2 sentences)", "")
-        raw_json_field = fields.get("leaderboard.json (attach file or paste raw GitHub URL / JSON)", "")
+        raw_json_field = (
+            fields.get("leaderboard.json", "")
+            or fields.get("leaderboard.json (attach file or paste raw GitHub URL / JSON)", "")
+        )
         payload = load_submitted_payload(raw_json_field, github_token=token)
     elif args.json_file:
         tool_id = args.tool_id
