@@ -114,12 +114,6 @@
   }
 
   function renderStats() {
-    const meta = state.data.metadata;
-    const strip = document.getElementById("stats-strip");
-    const comm = meta.community_count ? ` (${meta.community_count} community)` : "";
-    strip.textContent =
-      `${meta.experiment_count} OE experiments · ${Number(meta.gene_count).toLocaleString()} genes · ${meta.predictor_count} predictors${comm}`;
-
     const dt = state.data.generated_at ? state.data.generated_at.slice(0, 10) : "";
     document.getElementById("footer-meta").textContent = `fun-miRBench · updated ${dt}`;
   }

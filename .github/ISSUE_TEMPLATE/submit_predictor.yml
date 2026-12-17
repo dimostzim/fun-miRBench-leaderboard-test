@@ -6,24 +6,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Submit a predictor evaluated locally with `funmirbench`. You can leave the issue title as-is — it will be renamed automatically after validation.
+        Submit a predictor evaluated locally with `funmirbench`. Your predictor ID and display name are read automatically from `leaderboard.json` (as defined in `metadata/predictions_info.tsv`), and you can leave the issue title as-is.
         An automated check validates your `leaderboard.json` and public GitHub repository, then publishes your method to the leaderboard (typically within 1 minute).
 
-  - type: input
-    id: tool_id
+  - type: textarea
+    id: leaderboard_json
     attributes:
-      label: Predictor ID (tool_id in leaderboard.json)
-      description: Lowercase identifier matching your predictor entry in leaderboard.json (2-49 characters, a-z, 0-9, -, _).
-      placeholder: my_predictor_v1
-    validations:
-      required: true
-
-  - type: input
-    id: display_name
-    attributes:
-      label: Display name
-      description: Short official name shown on the leaderboard table and plots.
-      placeholder: MyPredictor v1
+      label: leaderboard.json (attach file or paste raw GitHub URL / JSON)
+      description: Drag and drop the `leaderboard.json` produced by `funmirbench` here, paste a GitHub link to it in your repository, or paste the JSON inside a fenced code block.
+      placeholder: Attach leaderboard.json here or paste https://github.com/owner/repo/blob/main/leaderboard.json
     validations:
       required: true
 
@@ -47,20 +38,11 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Short description (1-2 sentences)
-      description: Brief summary of your method and training inputs.
-      placeholder: Sequence-based transformer predicting miRNA repression from 3'UTR and miRNA sequences.
+      label: Short description (optional)
+      description: Brief 1-2 sentence summary of your method and training inputs.
+      placeholder: Sequence-based model predicting miRNA repression from 3'UTR and miRNA sequences.
     validations:
       required: false
-
-  - type: textarea
-    id: leaderboard_json
-    attributes:
-      label: leaderboard.json (attach file or paste raw GitHub URL / JSON)
-      description: Drag and drop the `leaderboard.json` produced by `funmirbench` here, paste a GitHub link to it in your repository, or paste the JSON inside a fenced code block.
-      placeholder: Attach leaderboard.json here or paste https://github.com/owner/repo/blob/main/leaderboard.json
-    validations:
-      required: true
 
   - type: checkboxes
     id: confirmations
