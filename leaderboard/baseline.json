@@ -37,29 +37,6 @@
               "n_comparisons": 72,
               "n_groups": 51
             }
-          },
-          "unflagged": {
-            "spearman_shrunk": {
-              "mean": 0.067879976180636,
-              "ci95_low": 0.048808949875427,
-              "ci95_high": 0.08825053873824,
-              "n_comparisons": 49,
-              "n_groups": 37
-            },
-            "auroc_d05": {
-              "mean": 0.610123719462318,
-              "ci95_low": 0.568649414095603,
-              "ci95_high": 0.649760375313442,
-              "n_comparisons": 43,
-              "n_groups": 31
-            },
-            "spearman_above_decoys_shrunk": {
-              "mean": 0.062804311770771,
-              "ci95_low": 0.045876536624518,
-              "ci95_high": 0.079663517174308,
-              "n_comparisons": 49,
-              "n_groups": 37
-            }
           }
         },
         "coverage": {
@@ -795,29 +772,6 @@
               "ci95_high": 0.079572040115348,
               "n_comparisons": 72,
               "n_groups": 51
-            }
-          },
-          "unflagged": {
-            "spearman_shrunk": {
-              "mean": 0.074140699363402,
-              "ci95_low": 0.051360406902084,
-              "ci95_high": 0.098890665204776,
-              "n_comparisons": 49,
-              "n_groups": 37
-            },
-            "auroc_d05": {
-              "mean": 0.613094543236431,
-              "ci95_low": 0.572296135134412,
-              "ci95_high": 0.651481714766357,
-              "n_comparisons": 43,
-              "n_groups": 31
-            },
-            "spearman_above_decoys_shrunk": {
-              "mean": 0.067141439217595,
-              "ci95_low": 0.04833053720922,
-              "ci95_high": 0.086035396806683,
-              "n_comparisons": 49,
-              "n_groups": 37
             }
           }
         },
@@ -1555,29 +1509,6 @@
               "n_comparisons": 72,
               "n_groups": 51
             }
-          },
-          "unflagged": {
-            "spearman_shrunk": {
-              "mean": 0.032016133401456,
-              "ci95_low": 0.005169443069682,
-              "ci95_high": 0.060813524858921,
-              "n_comparisons": 49,
-              "n_groups": 37
-            },
-            "auroc_d05": {
-              "mean": 0.59243959704579,
-              "ci95_low": 0.556446663616844,
-              "ci95_high": 0.624617891031436,
-              "n_comparisons": 43,
-              "n_groups": 31
-            },
-            "spearman_above_decoys_shrunk": {
-              "mean": 0.017077057835708,
-              "ci95_low": 0.001080606022945,
-              "ci95_high": 0.030495966921952,
-              "n_comparisons": 49,
-              "n_groups": 37
-            }
           }
         },
         "coverage": {
@@ -2314,29 +2245,6 @@
               "n_comparisons": 72,
               "n_groups": 51
             }
-          },
-          "unflagged": {
-            "spearman_shrunk": {
-              "mean": 0.069465831802939,
-              "ci95_low": 0.043607677046407,
-              "ci95_high": 0.094462668200652,
-              "n_comparisons": 49,
-              "n_groups": 37
-            },
-            "auroc_d05": {
-              "mean": 0.629270281761707,
-              "ci95_low": 0.580642723012338,
-              "ci95_high": 0.676674657215688,
-              "n_comparisons": 43,
-              "n_groups": 31
-            },
-            "spearman_above_decoys_shrunk": {
-              "mean": 0.071073651461434,
-              "ci95_low": 0.049323662849122,
-              "ci95_high": 0.093239625896767,
-              "n_comparisons": 49,
-              "n_groups": 37
-            }
           }
         },
         "coverage": {
@@ -3072,29 +2980,6 @@
               "ci95_high": 0.020643686928166,
               "n_comparisons": 72,
               "n_groups": 51
-            }
-          },
-          "unflagged": {
-            "spearman_shrunk": {
-              "mean": 0.021271483177862,
-              "ci95_low": -0.007267324931216,
-              "ci95_high": 0.049156101418933,
-              "n_comparisons": 49,
-              "n_groups": 37
-            },
-            "auroc_d05": {
-              "mean": 0.570988560383762,
-              "ci95_low": 0.547683442755224,
-              "ci95_high": 0.592580895160114,
-              "n_comparisons": 43,
-              "n_groups": 31
-            },
-            "spearman_above_decoys_shrunk": {
-              "mean": 0.010041319679893,
-              "ci95_low": 1.3938803353e-05,
-              "ci95_high": 0.019744915680826,
-              "n_comparisons": 49,
-              "n_groups": 37
             }
           }
         },

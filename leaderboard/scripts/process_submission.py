@@ -236,35 +236,33 @@ def validate_predictor_entry(entry: dict, *, expected_experiments: list[str], ex
     # Validate aggregate performance block and verify `all` means match per_experiment.
     perf = entry.get("performance")
     if not isinstance(perf, dict):
-        raise SubmissionError("performance must be an object with 'all' and 'unflagged'.")
-    cleaned_perf: dict[str, dict] = {}
-    for subset in ("all", "unflagged"):
-        sub_block = perf.get(subset)
-        if not isinstance(sub_block, dict):
-            raise SubmissionError(f"performance.{subset} is required.")
-        cleaned_sub: dict[str, dict] = {}
-        for metric, (lo, hi) in METRIC_BOUNDS.items():
-            m = sub_block.get(metric)
-            if not isinstance(m, dict):
-                raise SubmissionError(f"performance.{subset}.{metric} is required.")
-            mean = _check_number(m.get("mean"), f"performance.{subset}.{metric}.mean", lo, hi, allow_none=True)
-            ci_lo = _check_number(m.get("ci95_low"), f"performance.{subset}.{metric}.ci95_low", lo, hi, allow_none=True)
-            ci_hi = _check_number(m.get("ci95_high"), f"performance.{subset}.{metric}.ci95_high", lo, hi, allow_none=True)
-            n_comp = _check_nonneg_int(m.get("n_comparisons"), f"performance.{subset}.{metric}.n_comparisons")
-            n_grp = _check_nonneg_int(m.get("n_groups"), f"performance.{subset}.{metric}.n_groups")
-            if ci_lo is not None and ci_hi is not None and ci_lo > ci_hi + 1e-9:
-                raise SubmissionError(f"performance.{subset}.{metric} has ci95_low > ci95_high.")
-            if mean is not None and ci_lo is not None and ci_hi is not None:
-                if not (ci_lo - 1e-6 <= mean <= ci_hi + 1e-6):
-                    raise SubmissionError(f"performance.{subset}.{metric}.mean lies outside [ci95_low, ci95_high].")
-            cleaned_sub[metric] = {
-                "mean": mean,
-                "ci95_low": ci_lo,
-                "ci95_high": ci_hi,
-                "n_comparisons": n_comp,
-                "n_groups": n_grp,
-            }
-        cleaned_perf[subset] = cleaned_sub
+        raise SubmissionError("performance must be an object with 'all'.")
+    sub_block = perf.get("all")
+    if not isinstance(sub_block, dict):
+        raise SubmissionError("performance.all is required.")
+    cleaned_sub: dict[str, dict] = {}
+    for metric, (lo, hi) in METRIC_BOUNDS.items():
+        m = sub_block.get(metric)
+        if not isinstance(m, dict):
+            raise SubmissionError(f"performance.all.{metric} is required.")
+        mean = _check_number(m.get("mean"), f"performance.all.{metric}.mean", lo, hi, allow_none=True)
+        ci_lo = _check_number(m.get("ci95_low"), f"performance.all.{metric}.ci95_low", lo, hi, allow_none=True)
+        ci_hi = _check_number(m.get("ci95_high"), f"performance.all.{metric}.ci95_high", lo, hi, allow_none=True)
+        n_comp = _check_nonneg_int(m.get("n_comparisons"), f"performance.all.{metric}.n_comparisons")
+        n_grp = _check_nonneg_int(m.get("n_groups"), f"performance.all.{metric}.n_groups")
+        if ci_lo is not None and ci_hi is not None and ci_lo > ci_hi + 1e-9:
+            raise SubmissionError(f"performance.all.{metric} has ci95_low > ci95_high.")
+        if mean is not None and ci_lo is not None and ci_hi is not None:
+            if not (ci_lo - 1e-6 <= mean <= ci_hi + 1e-6):
+                raise SubmissionError(f"performance.all.{metric}.mean lies outside [ci95_low, ci95_high].")
+        cleaned_sub[metric] = {
+            "mean": mean,
+            "ci95_low": ci_lo,
+            "ci95_high": ci_hi,
+            "n_comparisons": n_comp,
+            "n_groups": n_grp,
+        }
+    cleaned_perf = {"all": cleaned_sub}
 
     for metric in METRIC_BOUNDS:
         vals = [r[metric] for r in cleaned_per_exp if r[metric] is not None]
