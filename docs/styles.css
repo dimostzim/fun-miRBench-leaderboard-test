@@ -29,7 +29,7 @@ body {
 
 /* Header */
 .site-header {
-  padding: 28px 0 0;
+  padding: 24px 0 20px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -84,26 +84,6 @@ body {
   border-color: var(--line-strong);
 }
 .btn-ghost:hover { background: var(--hover); }
-
-.section-nav {
-  display: flex;
-  gap: 24px;
-  margin-top: 20px;
-  font-size: 0.9rem;
-}
-
-.section-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 500;
-  padding-bottom: 10px;
-  border-bottom: 2px solid transparent;
-}
-
-.section-nav a:hover {
-  color: var(--text);
-  border-bottom-color: var(--text);
-}
 
 /* Sections */
 main { padding: 28px 0 56px; }

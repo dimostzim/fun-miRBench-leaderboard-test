@@ -10,7 +10,6 @@
 
   const state = {
     data: null,
-    subset: "all",
     typeFilter: "all",
     search: "",
     sortKey: "auroc_d05",
@@ -127,7 +126,7 @@
   }
 
   function getSortValue(p, key) {
-    const perf = p.performance[state.subset] || {};
+    const perf = p.performance.all || {};
     switch (key) {
       case "name": return p.name.toLowerCase();
       case "auroc_d05": return perf.auroc_d05?.mean ?? -Infinity;
@@ -195,7 +194,7 @@
     }
 
     tbody.innerHTML = filtered.map((p, idx) => {
-      const perf = p.performance[state.subset] || {};
+      const perf = p.performance.all || {};
       const sub = p.submission || {};
       const isBase = Boolean(sub.official_baseline);
       const col = state.colors[p.predictor];
@@ -527,15 +526,6 @@
   }
 
   function wireControls() {
-    document.querySelectorAll("#subset-toggle button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#subset-toggle button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.subset = btn.dataset.subset;
-        renderTable();
-      });
-    });
-
     document.querySelectorAll("#type-toggle button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#type-toggle button").forEach((b) => b.classList.remove("active"));
